@@ -351,8 +351,12 @@ form .btn{justify-content:center}
   });
   bgm.addEventListener('play',setMusicUi); bgm.addEventListener('pause',setMusicUi);
   document.addEventListener('visibilitychange',function(){
-    if(document.hidden){bgm.pause()} else if(opened&&wantMusic){var pr=bgm.play();if(pr&&pr.catch)pr.catch(function(){})}
+    if(document.hidden){bgm.pause()} else if(wantMusic){var pr=bgm.play();if(pr&&pr.catch)pr.catch(function(){})}
   });
+  /* Musiqi zərf görünən kimi başlasın; brauzer avtomatik səsə icazə verməsə, ilk toxunuşda başlayır */
+  startMusic();
+  function kick(){ if(wantMusic&&bgm.paused) startMusic(); if(!bgm.paused){['pointerdown','touchstart','keydown','wheel'].forEach(function(t){document.removeEventListener(t,kick,true)})} }
+  ['pointerdown','touchstart','keydown','wheel'].forEach(function(t){document.addEventListener(t,kick,{capture:true,passive:true})});
   function openEnvelope(){
     if(opened) return; opened=true;
     stage.classList.remove('closed'); stage.classList.add('opening');
